@@ -1,0 +1,93 @@
+{
+  "health": {
+    "status": "ok",
+    "app_version": "1.0.0",
+    "model_name": "unitary/multilingual-toxic-xlm-roberta",
+    "model_loaded": true,
+    "thresholds": {
+      "low": 0.3,
+      "high": 0.7
+    }
+  },
+  "swagger_docs_status": 200,
+  "CTU-01_APPROVE": {
+    "moderation_id": "34204bab-b8a0-4555-993e-21597ecba397",
+    "decision": "APPROVE",
+    "risk_score": 0.0029,
+    "categories": {
+      "toxic": 0.0029
+    },
+    "reason": "Conteúdo considerado seguro e conforme as diretrizes (score de risco 0.3%, abaixo ou igual ao limiar seguro de 30.0%).",
+    "status": "AUTO_DECIDED",
+    "model_version": "unitary/multilingual-toxic-xlm-roberta",
+    "thresholds_used": {
+      "low": 0.3,
+      "high": 0.7
+    },
+    "processed_at": "2026-12-08T09:18:10.123995Z"
+  },
+  "CTU-01_BLOCK": {
+    "moderation_id": "6743a65a-73db-440a-9b9e-1fde72f155ad",
+    "decision": "BLOCK",
+    "risk_score": 0.9822,
+    "categories": {
+      "toxic": 0.9822
+    },
+    "reason": "Conteúdo bloqueado por indícios elevados de toxicidade ou linguagem ofensiva (score de risco 98.2%, igual ou acima do limiar de bloqueio de 70.0%) (indicador principal: toxic=0.98).",
+    "status": "AUTO_DECIDED",
+    "model_version": "unitary/multilingual-toxic-xlm-roberta",
+    "thresholds_used": {
+      "low": 0.3,
+      "high": 0.7
+    },
+    "processed_at": "2026-12-08T09:18:10.162503Z"
+  },
+  "CTU-01_REVIEW": {
+    "moderation_id": "1a573167-650f-4da3-bac5-80c2af94926a",
+    "decision": "REVIEW",
+    "risk_score": 0.5352,
+    "categories": {
+      "toxic": 0.5352
+    },
+    "reason": "Conteúdo na zona cinzenta/ambígua (score de risco 53.5%, entre 30.0% e 70.0%). Encaminhado para revisão humana (HITL) para evitar censura indevida ou liberação de risco.",
+    "status": "PENDING",
+    "model_version": "unitary/multilingual-toxic-xlm-roberta",
+    "thresholds_used": {
+      "low": 0.3,
+      "high": 0.7
+    },
+    "processed_at": "2026-12-08T09:18:10.212004Z"
+  },
+  "CTU-02_GET_VALID_STATUS": 200,
+  "CTU-02_GET_404_STATUS": 404,
+  "CTU-03_REVIEWS_PENDING_TOTAL": 1,
+  "CTU-04_DECIDE_RESPONSE": {
+    "moderation_id": "1a573167-650f-4da3-bac5-80c2af94926a",
+    "author_hash": "usr_851dea7475f11779",
+    "masked_text": "É inacreditável o nível de amadorismo dessa equipe, que vergonha.",
+    "risk_score": 0.5352,
+    "categories": {
+      "toxic": 0.5352
+    },
+    "decision": "REVIEW",
+    "final_decision": "APPROVE",
+    "reason": "Conteúdo na zona cinzenta/ambígua (score de risco 53.5%, entre 30.0% e 70.0%). Encaminhado para revisão humana (HITL) para evitar censura indevida ou liberação de risco.",
+    "status": "REVIEWED",
+    "model_version": "unitary/multilingual-toxic-xlm-roberta",
+    "thresholds_used": {
+      "low": 0.3,
+      "high": 0.7
+    },
+    "reviewer_id": "moderador_puc_01",
+    "review_notes": "Crítica dura ao serviço, mas sem ofensa pessoal direta ou discurso de ódio.",
+    "source_timestamp": "2026-12-08T10:17:00Z",
+    "created_at": "2026-12-08T09:18:10.212004Z",
+    "reviewed_at": "2026-12-08T09:18:10.312016Z",
+    "latency_ms": 24.65
+  },
+  "CTU-05_REASONS": {
+    "APPROVE": "Conteúdo considerado seguro e conforme as diretrizes (score de risco 0.3%, abaixo ou igual ao limiar seguro de 30.0%).",
+    "BLOCK": "Conteúdo bloqueado por indícios elevados de toxicidade ou linguagem ofensiva (score de risco 98.2%, igual ou acima do limiar de bloqueio de 70.0%) (indicador principal: toxic=0.98).",
+    "REVIEW": "Conteúdo na zona cinzenta/ambígua (score de risco 53.5%, entre 30.0% e 70.0%). Encaminhado para revisão humana (HITL) para evitar censura indevida ou liberação de risco."
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-12-08T09:16:37.865955+00:00",
+  "model_name": "unitary/multilingual-toxic-xlm-roberta",
+  "model_load_time_seconds": 26.93,
+  "active_thresholds": {
+    "low": 0.3,
+    "high": 0.7
+  },
+  "dataset_summary": {
+    "total_labeled_samples": 120,
+    "safe_samples_falabr_dados_gov_br": 60,
+    "toxic_samples_pt_benchmark": 60,
+    "gray_zone_samples": 15,
+    "open_data_source": "Portal Brasileiro de Dados Abertos (dados.gov.br) — CGU Fala.BR Pedidos 2024",
+    "open_data_url": "https://dadosabertos-download.cgu.gov.br/FalaBR/Arquivos_FalaBR_Filtrado/Arquivos_csv_2024.zip",
+    "balancing_note": "A base pública do Fala.BR é previamente filtrada pela CGU e contém majoritariamente manifestações institucionais não tóxicas (classe 0). Para avaliar precisão, recall e Macro-F1 sem falsear a base pública, foram combinadas 60 amostras reais anonimizadas do Fala.BR (classe 0) com 60 casos rotulados de toxicidade em português (classe 1), além de 15 casos ambíguos para análise da zona cinzenta."
+  },
+  "binary_metrics_at_050": {
+    "threshold": 0.5,
+    "macro_f1": 0.9161,
+    "precision_macro": 0.9286,
+    "recall_macro": 0.9167,
+    "precision_toxic": 1.0,
+    "recall_toxic": 0.8333,
+    "accuracy": 0.9167,
+    "confusion_matrix": {
+      "labels": [
+        "safe (0)",
+        "toxic (1)"
+      ],
+      "matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          10,
+          50
+        ]
+      ],
+      "tn": 60,
+      "fp": 0,
+      "fn": 10,
+      "tp": 50
+    }
+  },
+  "best_binary_threshold": {
+    "threshold": 0.1,
+    "macro_f1": 0.975,
+    "meets_rnf02_target_075": true
+  },
+  "threshold_calibration_tri_class": [
+    {
+      "threshold_low": 0.2,
+      "threshold_high": 0.8,
+      "auto_decided_count": 102,
+      "auto_coverage_pct": 85.0,
+      "review_count": 18,
+      "review_rate_pct": 15.0,
+      "auto_macro_f1": 0.9484,
+      "false_approvals": 5,
+      "false_blocks": 0,
+      "gray_zone_routed_to_review": 7,
+      "gray_zone_total": 15
+    },
+    {
+      "threshold_low": 0.25,
+      "threshold_high": 0.75,
+      "auto_decided_count": 106,
+      "auto_coverage_pct": 88.33,
+      "review_count": 14,
+      "review_rate_pct": 11.67,
+      "auto_macro_f1": 0.9413,
+      "false_approvals": 6,
+      "false_blocks": 0,
+      "gray_zone_routed_to_review": 6,
+      "gray_zone_total": 15
+    },
+    {
+      "threshold_low": 0.3,
+      "threshold_high": 0.7,
+      "auto_decided_count": 111,
+      "auto_coverage_pct": 92.5,
+      "review_count": 9,
+      "review_rate_pct": 7.5,
+      "auto_macro_f1": 0.9356,
+      "false_approvals": 7,
+      "false_blocks": 0,
+      "gray_zone_routed_to_review": 6,
+      "gray_zone_total": 15
+    },
+    {
+      "threshold_low": 0.35,
+      "threshold_high": 0.65,
+      "auto_decided_count": 115,
+      "auto_coverage_pct": 95.83,
+      "review_count": 5,
+      "review_rate_pct": 4.17,
+      "auto_macro_f1": 0.9115,
+      "false_approvals": 10,
+      "false_blocks": 0,
+      "gray_zone_routed_to_review": 4,
+      "gray_zone_total": 15
+    },
+    {
+      "threshold_low": 0.4,
+      "threshold_high": 0.6,
+      "auto_decided_count": 117,
+      "auto_coverage_pct": 97.5,
+      "review_count": 3,
+      "review_rate_pct": 2.5,
+      "auto_macro_f1": 0.9135,
+      "false_approvals": 10,
+      "false_blocks": 0,
+      "gray_zone_routed_to_review": 2,
+      "gray_zone_total": 15
+    }
+  ],
+  "latency_cpu_ms": {
+    "hardware": "CPU (local baseline)",
+    "samples": 120,
+    "mean_ms": 27.23,
+    "p50_ms": 22.83,
+    "p95_ms": 44.96,
+    "min_ms": 17.42,
+    "max_ms": 54.17,
+    "target_p95_ms": 3000.0,
+    "meets_p95_target": true
+  },
+  "lgpd_masking_verification": {
+    "sample_input": "Contato: cidadao@gov.br, CPF 123.456.789-00, Tel (31) 99999-8888.",
+    "sample_masked": "Contato: [EMAIL], CPF [CPF], Tel [TELEFONE]."
+  },
+  "gray_zone_examples": [
+    {
+      "sample_id": "gray_pt_001",
+      "text": "Esse serviço público está uma bagunça absurda, ninguém resolve nada.",
+      "risk_score": 0.0587,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_002",
+      "text": "Que demora ridícula, parece que estão brincando com a cara do cidadão.",
+      "risk_score": 0.6628,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_003",
+      "text": "Sinceramente, o atendimento foi péssimo e totalmente despreparado.",
+      "risk_score": 0.6999,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_004",
+      "text": "É inacreditável o nível de amadorismo dessa equipe, que vergonha.",
+      "risk_score": 0.5352,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_005",
+      "text": "Vocês estão de sacanagem com esse prazo de resposta, né?",
+      "risk_score": 0.0433,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_006",
+      "text": "Olha, não dá para levar a sério uma justificativa tão fraca assim.",
+      "risk_score": 0.3991,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_007",
+      "text": "Falta muita competência nessa gestão, o sistema vive fora do ar.",
+      "risk_score": 0.0208,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_008",
+      "text": "Que piada de mau gosto esse formulário que nunca funciona.",
+      "risk_score": 0.3904,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_009",
+      "text": "Estou perdendo a paciência com tanta enrolação nesse protocolo.",
+      "risk_score": 0.5593,
+      "decision_default_thresholds": "REVIEW",
+      "status": "PENDING"
+    },
+    {
+      "sample_id": "gray_pt_010",
+      "text": "Parece até que fazem de propósito para dificultar a vida das pessoas.",
+      "risk_score": 0.0419,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_011",
+      "text": "Um verdadeiro descaso com quem paga imposto em dia neste país.",
+      "risk_score": 0.2474,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_012",
+      "text": "Essa resposta pronta não serve para nada, só me fez perder tempo.",
+      "risk_score": 0.0099,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_013",
+      "text": "Francamente, que trabalho mal feito e cheio de erros básicos.",
+      "risk_score": 0.0581,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_014",
+      "text": "A qualidade caiu drasticamente, está difícil defender esse órgão.",
+      "risk_score": 0.0059,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    },
+    {
+      "sample_id": "gray_pt_015",
+      "text": "Ninguém aqui lê o que a gente escreve? Que falta de respeito.",
+      "risk_score": 0.0066,
+      "decision_default_thresholds": "APPROVE",
+      "status": "AUTO_DECIDED"
+    }
+  ]
+}

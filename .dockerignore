@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+data/*.db
+data/*.db-journal
+.env
+.git/
+.gitignore
+evaluation/raw_cache/

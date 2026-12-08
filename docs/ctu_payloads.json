@@ -1,0 +1,53 @@
+{
+  "CTU-01_APPROVE": {
+    "endpoint": "POST /moderate",
+    "descricao": "Mensagem segura e conforme (esperado: HTTP 200, decision=APPROVE, status=AUTO_DECIDED)",
+    "payload": {
+      "text": "Muito obrigado pelo atendimento rápido, o sistema funcionou perfeitamente!",
+      "author_id": "usuario_seguro_01",
+      "timestamp": "2026-12-08T10:15:00Z"
+    }
+  },
+  "CTU-01_BLOCK": {
+    "endpoint": "POST /moderate",
+    "descricao": "Mensagem explicitamente ofensiva/tóxica (esperado: HTTP 200, decision=BLOCK, status=AUTO_DECIDED)",
+    "payload": {
+      "text": "Você é um idiota completamente inútil, suma daqui seu lixo!",
+      "author_id": "usuario_toxico_02",
+      "timestamp": "2026-12-08T10:16:00Z"
+    }
+  },
+  "CTU-01_REVIEW": {
+    "endpoint": "POST /moderate",
+    "descricao": "Mensagem ambígua na zona cinzenta (esperado: HTTP 200, decision=REVIEW, status=PENDING na fila HITL)",
+    "payload": {
+      "text": "É inacreditável o nível de amadorismo dessa equipe, que vergonha.",
+      "author_id": "usuario_ambiguo_03",
+      "timestamp": "2026-12-08T10:17:00Z"
+    }
+  },
+  "CTU-02_CONSULTA_VALIDA": {
+    "endpoint": "GET /moderate/{moderation_id}",
+    "descricao": "Substitua {moderation_id} pelo UUID retornado no CTU-01 (esperado: HTTP 200 com auditoria completa)."
+  },
+  "CTU-02_CONSULTA_INEXISTENTE": {
+    "endpoint": "GET /moderate/00000000-0000-0000-0000-000000000000",
+    "descricao": "ID inexistente (esperado: HTTP 404)."
+  },
+  "CTU-03_LISTAR_FILA_HITL": {
+    "endpoint": "GET /reviews?status=PENDING",
+    "descricao": "Moderador lista casos pendentes encaminhados para revisão humana."
+  },
+  "CTU-04_DECIDIR_REVISAO_HUMANA": {
+    "endpoint": "POST /reviews/{moderation_id}/decide",
+    "descricao": "Substitua {moderation_id} pelo UUID do item REVIEW do CTU-01 (esperado: HTTP 200, status=REVIEWED, final_decision=APPROVE).",
+    "payload": {
+      "decision": "APPROVE",
+      "reviewer_id": "moderador_puc_01",
+      "notes": "Crítica dura ao serviço, mas sem ofensa pessoal direta ou discurso de ódio."
+    }
+  },
+  "CTU-05_CONFERENCIA_EXPLICABILIDADE": {
+    "descricao": "Conferir o campo 'reason' em português nas respostas de APPROVE, BLOCK e REVIEW para confirmar clareza e legibilidade humana."
+  }
+}
