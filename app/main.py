@@ -74,7 +74,7 @@ def create_app(
         description=(
             "API REST para moderação automatizada de conteúdo textual em português com "
             "zona cinzenta, Human-in-the-Loop (HITL), mascaramento LGPD e contenção segura (fail-safe). "
-            "Projeto acadêmico — Engenharia de Computação (PUC Minas — Tópicos em Computação I)."
+            "Projeto acadêmico - Engenharia de Computação (PUC Minas - Tópicos em Computação I)."
         ),
         lifespan=lifespan,
     )
