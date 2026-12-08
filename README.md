@@ -1,6 +1,6 @@
 # Agente Moderador de Conteúdo Textual com Human-in-the-Loop (HITL)
 
-Projeto acadêmico individual desenvolvido para a disciplina **Tópicos em Computação I** — **Ciência da Computação (PUC Minas)**.
+Projeto acadêmico individual desenvolvido para a disciplina **Tópicos em Computação I** — **Engenharia de Computação (PUC Minas)**.
 
 A API realiza moderação automatizada de conteúdos textuais em português utilizando o modelo aberto [`unitary/multilingual-toxic-xlm-roberta`](https://huggingface.co/unitary/multilingual-toxic-xlm-roberta) (executado em CPU), combinando:
 - **Validação e normalização de entrada** (FastAPI + Pydantic);
